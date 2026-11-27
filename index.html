@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Prestileo Pollyanna 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one narrow column — night-sky masthead, then (on a personal link) the theme buttons, then the details from the email. */
+:root{
+  --bg:#f6f4ef; --surface:#ffffff; --ink:#1d2433; --muted:#5c6375; --line:#e3e0d8;
+  --night:#17223b; --night-ink:#f3efe4; --gold:#c9932e; --pine:#2f6b4f; --cranberry:#a63446;
+  --display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#10131b; --surface:#181d29; --ink:#ece8de; --muted:#a3a8b6; --line:#2a3142;
+  --night:#0b1222; --gold:#e0b04f; --pine:#5fae87; --cranberry:#e0707f; color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:620px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mast{background:var(--night);color:var(--night-ink);position:relative;overflow:hidden;padding-top:env(safe-area-inset-top,0px)}
+.mast .wrap{padding-block:36px 28px;position:relative}
+.mast canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(36px,9vw,54px);line-height:1.02;margin:8px 0 14px;text-wrap:balance}
+.facts{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:16px}
+.facts b{color:var(--gold);font-weight:600}
+main{display:grid;gap:16px;padding-block:20px calc(48px + env(safe-area-inset-bottom,0px))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+h2{font-family:var(--display);font-weight:700;font-size:23px;line-height:1.2;margin:0 0 8px;text-wrap:balance}
+p{margin:0 0 10px}
+p:last-child{margin-bottom:0}
+.muted{color:var(--muted)}
+.small{font-size:15px}
+.pick{border:2px solid var(--gold)}
+.pick .hi{font-family:var(--display);font-weight:700;font-size:28px;margin:0 0 4px}
+.choices{display:grid;gap:10px;margin-top:14px}
+a.choice{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg);min-height:56px}
+a.choice:hover,a.choice:focus-visible{border-color:var(--gold)}
+a.choice:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+a.choice .n{font-weight:600;font-size:18px}
+a.choice .d{grid-column:1;font-size:15px;color:var(--muted)}
+a.choice .go{grid-row:1/span 2;grid-column:2;font-size:14px;font-weight:600;color:var(--pine)}
+.names{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+button.name{font:inherit;font-weight:600;font-size:17px;min-height:52px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.name[aria-pressed="true"]{background:var(--pine);border-color:var(--pine);color:#fff}
+button.name:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.choices.off a.choice{opacity:.55}
+.how{font-size:15px;color:var(--muted);margin-top:14px}
+ol.themes{margin:6px 0 0;padding-left:22px;display:grid;gap:8px}
+ol.themes li::marker{color:var(--gold);font-weight:700}
+ol.themes b{font-weight:600}
+ol.steps{margin:6px 0 0;padding-left:22px;display:grid;gap:8px}
+ol.steps li::marker{color:var(--gold);font-weight:700}
+.ban{margin-top:12px;font-style:italic}
+dl.details{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:6px 0 0}
+dl.details dt{font-weight:600}
+dl.details dd{margin:0}
+.reveal{background:var(--night);color:var(--night-ink);border:none;text-align:center;padding:32px 20px}
+.reveal .who{font-family:var(--display);font-weight:700;font-size:clamp(38px,11vw,58px);line-height:1.05;margin:10px 0;color:var(--gold)}
+.reveal p{color:var(--night-ink);opacity:.92}
+footer{text-align:center;font-size:14px;color:var(--muted)}
+@media (prefers-reduced-motion: reduce){.mast canvas{display:none}}
+</style>
+</head>
+<body>
+<header class="mast">
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="eyebrow">Prestileo family · Christmas Eve</div>
+    <h1>Pollyanna 2026</h1>
+    <div class="facts"><span><b>Thursday, December 24</b></span><span>Up to <b>$50</b></span><span><b>6</b> people</span></div>
+  </div>
+</header>
+<div class="wrap"><main id="app"></main></div>
+
+<script>
+/* ---------- settings: Nick's number, dates, and (after the draw) picks and matches ---------- */
+const CONFIG = {
+  phone: "+12672405413",              // Nick's cell; theme buttons text this number
+  people: [
+    {key:"mom", name:"Mom"}, {key:"nick", name:"Nick"}, {key:"mark", name:"Mark"},
+    {key:"nicole", name:"Nicole"}, {key:"carlo", name:"Carlo"}, {key:"colleen", name:"Colleen"}
+  ],
+  themes: [
+    {name:"In the kitchen", desc:"Cooking, baking or the table."},
+    {name:"Cozy night in", desc:"Blankets, cocoa, a puzzle, a movie or gift card."},
+    {name:"Made in Philly", desc:"Anything from a local maker, shop or bakery."},
+    {name:"Read, watch or play", desc:"A book, game or record."},
+    {name:"A few of my favorite things", desc:"The giver picks something they like, and says why."},
+    {name:"Surprise me", desc:"Anything."}
+  ],
+  picks: {},     // filled in by Nick after people text their theme, e.g. {"mom":"Cozy night in"}
+  entries: []    // encrypted matches, added after the draw
+};
+
+const app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const el = h => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstElementChild; };
+const person = k => CONFIG.people.find(p => p.key === k);
+
+function smsLink(name, theme){
+  const body = 'Pollyanna: ' + name + ' picks ' + theme;
+  // "?&body=" works on both iPhone and Android
+  return 'sms:' + CONFIG.phone + '?&body=' + encodeURIComponent(body);
+}
+
+let selected = null;
+
+function whoCard(){
+  const c = el('<section class="card" id="who" aria-labelledby="whoh"><h2 id="whoh">Who are you?</h2><div class="names" role="group" aria-labelledby="whoh"></div></section>');
+  const box = c.querySelector('.names');
+  CONFIG.people.forEach(p => {
+    const b = el('<button type="button" class="name" aria-pressed="' + (selected === p.key) + '">' + esc(p.name) + '</button>');
+    b.onclick = () => { selected = p.key; render(); const t = document.getElementById('pickh'); if(t) t.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'}); };
+    box.append(b);
+  });
+  return c;
+}
+
+function pickCard(){
+  const p = selected ? person(selected) : null;
+  const c = el('<section class="card' + (p ? ' pick' : '') + '" aria-labelledby="pickh"></section>');
+  c.append(el('<div><h2 id="pickh">Pick a theme</h2>'
+    + '<p>The person who draws your name buys a gift in your theme. '
+    + (p ? 'Tap one. Your phone opens a text to Nick. Then press <b>Send</b>.' : '<b>Tap your name above first.</b>') + '</p></div>'));
+  const list = el('<div class="choices' + (p ? '' : ' off') + '"></div>');
+  CONFIG.themes.forEach(t => {
+    const a = el('<a class="choice" href="' + (p ? esc(smsLink(p.name, t.name)) : '#who') + '"><span class="n">' + esc(t.name) + '</span><span class="d">' + esc(t.desc) + '</span><span class="go">' + (p ? 'Pick' : '') + '</span></a>');
+    list.append(a);
+  });
+  c.append(list);
+  c.append(el('<p class="ban">Fruitcake and panettone are banned. Frozen meat requires prior approval.</p>'));
+  if(p) c.append(el('<p class="how">Changed your mind? Tap another theme and send again. Nick uses your last text.</p>'));
+  return c;
+}
+
+function howCard(){
+  return el(
+    '<section class="card"><h2>How it works</h2><ol class="steps">' +
+    '<li>Pick your theme.</li>' +
+    '<li>As soon as everyone has picked, Nick draws names and texts each of you a private link. Anyone can draw anyone.</li>' +
+    '<li>Open your link to see who you are shopping for and their theme. Keep it to yourself.</li>' +
+    '<li>Bring one wrapped gift, $50 or less, on Christmas Eve, Thursday, December 24.</li>' +
+    '</ol></section>');
+}
+
+/* ---------- reveal: the private link holds a key; the page only stores encrypted matches ---------- */
+const enc = new TextEncoder(), dec = new TextDecoder();
+const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,'0')).join('');
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const sha = s => crypto.subtle.digest('SHA-256', enc.encode(s));
+async function keyFor(t){ return crypto.subtle.importKey('raw', await sha('key:' + t), 'AES-GCM', false, ['decrypt']); }
+async function idFor(t){ return hex(await sha('id:' + t)).slice(0, 32); }
+async function openToken(t){
+  const id = await idFor(t); const e = CONFIG.entries.find(x => x.id === id); if(!e) return null;
+  try { const pt = await crypto.subtle.decrypt({name:'AES-GCM', iv:unb64(e.iv)}, await keyFor(t), unb64(e.ct)); return JSON.parse(dec.decode(pt)); }
+  catch(_) { return null; }
+}
+const legacyKey = k => k === 'elizabeth' ? 'mom' : k;
+
+async function revealCard(token){
+  const c = el('<section class="card reveal"><p>Opening your link…</p></section>');
+  app.append(c);
+  let r = null; try { r = await openToken(token); } catch(_) {}
+  if(!r){ c.innerHTML = '<p>This link does not match the current draw. Ask Nick for a new one.</p>'; return; }
+  const g = person(legacyKey(r.giver)) || {name: r.giver};
+  const rk = legacyKey(r.recipient), rec = person(rk) || {name: r.recipient};
+  const pk = CONFIG.picks[rk]; const t = CONFIG.themes.find(x => x.name === pk);
+  const line = !pk ? 'They have not picked a theme yet. Check back here later.'
+    : 'Their theme: <b>' + esc(pk) + '</b>' + (t ? '<br><span style="opacity:.8">' + esc(t.desc) + '</span>' : '');
+  c.innerHTML = '<div class="eyebrow">Hi ' + esc(g.name) + ', you are shopping for</div><div class="who">' + esc(rec.name) + '</div>'
+    + '<p>' + line + '</p><p>Up to $50 · Thursday, December 24</p><p class="small" style="opacity:.75;margin-top:14px">Keep this page to yourself.</p>';
+}
+
+async function render(){
+  app.innerHTML = '';
+  const h = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+  if(/^p-[0-9a-f]{20}$/.test(h)){ await revealCard(h); return; }
+  app.append(whoCard());
+  app.append(pickCard());
+  app.append(howCard());
+  app.append(el('<footer>Questions? Text Nick.</footer>'));
+}
+addEventListener('hashchange', () => { const k = decodeURIComponent(location.hash.slice(1)).toLowerCase(); if(person(k)) selected = k; render(); });
+{ const k = decodeURIComponent(location.hash.slice(1)).toLowerCase(); if(person(k)) selected = k; }
+render();
+
+/* ---------- light snowfall on the masthead ---------- */
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cv = document.getElementById('snow'), cx = cv.getContext('2d'); let w, h; const fl = [];
+  const size = () => { w = cv.width = cv.offsetWidth * devicePixelRatio; h = cv.height = cv.offsetHeight * devicePixelRatio; };
+  size(); addEventListener('resize', size);
+  for(let i = 0; i < 60; i++) fl.push({x:Math.random(), y:Math.random(), r:.6 + Math.random()*1.8, s:.0006 + Math.random()*.0012, d:Math.random()*6});
+  (function tick(t){ cx.clearRect(0,0,w,h); cx.fillStyle = 'rgba(243,239,228,.55)';
+    for(const f of fl){ f.y += f.s; if(f.y > 1) f.y = 0; const x = (f.x + Math.sin(t/3000 + f.d)*.01) * w; cx.beginPath(); cx.arc(x, f.y*h, f.r*devicePixelRatio, 0, 7); cx.fill(); }
+    requestAnimationFrame(tick); })(0);
+})();
+</script>
+</body>
+</html>
